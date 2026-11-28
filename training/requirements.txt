@@ -1,0 +1,15 @@
+# PhysioAI training pipeline
+# Python 3.12 (venv at repo root: .venv)
+numpy
+pandas
+scikit-learn
+xgboost          # needs `brew install libomp` on macOS
+torch            # CPU/MPS build is sufficient
+matplotlib
+tqdm
+pyyaml
+onnx
+onnxruntime
+skl2onnx
+onnxmltools
+gdown            # dataset download

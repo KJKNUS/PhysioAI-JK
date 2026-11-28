@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "canonical_frame": {
+    "description": "World coordinates in metres. Origin at spine_base. x = subject right (camera left when facing camera), y = up, z = away from camera (behind subject). Sources are converted into this frame before feature extraction.",
+    "axes": { "x": "subject-right", "y": "up", "z": "away-from-camera" }
+  },
+  "joints": [
+    "head",
+    "neck",
+    "spine_shoulder",
+    "spine_mid",
+    "spine_base",
+    "shoulder_l",
+    "shoulder_r",
+    "elbow_l",
+    "elbow_r",
+    "wrist_l",
+    "wrist_r",
+    "hip_l",
+    "hip_r",
+    "knee_l",
+    "knee_r",
+    "ankle_l",
+    "ankle_r"
+  ],
+  "source_maps": {
+    "kinect25": {
+      "head": 3,
+      "neck": 2,
+      "spine_shoulder": 20,
+      "spine_mid": 1,
+      "spine_base": 0,
+      "shoulder_l": 4,
+      "shoulder_r": 8,
+      "elbow_l": 5,
+      "elbow_r": 9,
+      "wrist_l": 6,
+      "wrist_r": 10,
+      "hip_l": 12,
+      "hip_r": 16,
+      "knee_l": 13,
+      "knee_r": 17,
+      "ankle_l": 14,
+      "ankle_r": 18
+    },
+    "mediapipe33": {
+      "head": 0,
+      "shoulder_l": 11,
+      "shoulder_r": 12,
+      "elbow_l": 13,
+      "elbow_r": 14,
+      "wrist_l": 15,
+      "wrist_r": 16,
+      "hip_l": 23,
+      "hip_r": 24,
+      "knee_l": 25,
+      "knee_r": 26,
+      "ankle_l": 27,
+      "ankle_r": 28
+    }
+  },
+  "derived_joints_mediapipe": {
+    "spine_base": ["midpoint", "hip_l", "hip_r"],
+    "spine_mid": ["lerp", "spine_base", "spine_shoulder", 0.5],
+    "spine_shoulder": ["midpoint", "shoulder_l", "shoulder_r"],
+    "neck": ["lerp", "spine_shoulder", "head", 0.3]
+  },
+  "mediapipe_axis_flip": { "y": -1, "z": 1, "x": 1 },
+  "auto_orient": {
+    "description": "Per-frame canonicalization applied after static mapping: if head is below spine_base, flip y; if shoulder_r is left of shoulder_l, flip x. This makes coordinate features chirality-consistent across Kinect and MediaPipe sources by construction.",
+    "up_reference": ["spine_base", "head"],
+    "right_reference": ["shoulder_l", "shoulder_r"]
+  },
+  "angles": [
+    { "name": "elbow_l", "triplet": ["shoulder_l", "elbow_l", "wrist_l"] },
+    { "name": "elbow_r", "triplet": ["shoulder_r", "elbow_r", "wrist_r"] },
+    { "name": "shoulder_elev_l", "triplet": ["hip_l", "shoulder_l", "elbow_l"] },
+    { "name": "shoulder_elev_r", "triplet": ["hip_r", "shoulder_r", "elbow_r"] },
+    { "name": "hip_l", "triplet": ["shoulder_l", "hip_l", "knee_l"] },
+    { "name": "hip_r", "triplet": ["shoulder_r", "hip_r", "knee_r"] },
+    { "name": "knee_l", "triplet": ["hip_l", "knee_l", "ankle_l"] },
+    { "name": "knee_r", "triplet": ["hip_r", "knee_r", "ankle_r"] },
+    { "name": "trunk_flex_sagittal", "plane": "sagittal_vs_vertical", "segment": ["spine_base", "spine_shoulder"] },
+    { "name": "trunk_lean_frontal", "plane": "frontal_vs_vertical", "segment": ["spine_base", "spine_shoulder"] },
+    { "name": "neck_flex", "plane": "sagittal_vs_segment", "segment": ["spine_shoulder", "head"], "reference": ["spine_base", "spine_shoulder"] },
+    { "name": "shoulder_tilt", "plane": "frontal_vs_horizontal", "segment": ["shoulder_l", "shoulder_r"] },
+    { "name": "pelvis_tilt", "plane": "frontal_vs_horizontal", "segment": ["hip_l", "hip_r"] },
+    { "name": "hip_abd_l", "plane": "frontal_vs_vertical_down", "segment": ["hip_l", "knee_l"] },
+    { "name": "hip_abd_r", "plane": "frontal_vs_vertical_down", "segment": ["hip_r", "knee_r"] }
+  ],
+  "normalization": {
+    "center_joint": "spine_base",
+    "scale_segment": ["spine_base", "neck"],
+    "angle_scale": 180.0
+  },
+  "feature_order": {
+    "description": "Final feature vector layout: 15 angles (degrees/180) followed by 17 joints x 3 normalized coords (in 'joints' order). Dimension = 15 + 51 = 66.",
+    "n_angles": 15,
+    "n_coords": 51,
+    "dim": 66
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "task": "execution",
+ "classes": [
+  "patient_execution",
+  "expert_execution"
+ ],
+ "weights": {
+  "svm": 0.3426620495831717,
+  "rf": 0.31408585301132913,
+  "xgb": 0.3432520974054992
+ },
+ "onnx": {
+  "svm": "/Users/dominic/Documents/NUS/Physio/training/models/execution_svm.onnx",
+  "rf": "/Users/dominic/Documents/NUS/Physio/training/models/execution_rf.onnx",
+  "xgb": "/Users/dominic/Documents/NUS/Physio/training/models/execution_xgb.onnx"
+ },
+ "class_labels": [
+  "patient_execution",
+  "expert_execution"
+ ],
+ "metrics_test": {
+  "accuracy": 0.7972679384542126,
+  "macro_f1": 0.6624125926087355
+ }
+}

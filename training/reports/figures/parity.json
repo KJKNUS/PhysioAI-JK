@@ -1,0 +1,26 @@
+{
+ "checked_at": "2026-08-29T04:00:45.359Z",
+ "feature_dim": 66,
+ "tolerance": 0.0001,
+ "all_pass": true,
+ "samples": [
+  {
+   "source": "G001S001E002R001.skeleton",
+   "frame": 100,
+   "max_diff": 0.000001259,
+   "pass": true
+  },
+  {
+   "source": "G001S001E009R001.skeleton",
+   "frame": 100,
+   "max_diff": 0.000001225,
+   "pass": true
+  },
+  {
+   "source": "G001S001E005R002.skeleton",
+   "frame": 60,
+   "max_diff": 0.000001206,
+   "pass": true
+  }
+ ]
+}

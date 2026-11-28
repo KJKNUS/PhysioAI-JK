@@ -1,0 +1,19 @@
+{
+ "classes": [
+  "es1_center",
+  "es2_left",
+  "es2_right",
+  "es3_left",
+  "es3_right",
+  "es4_left",
+  "es4_right",
+  "es5_center"
+ ],
+ "window": 32,
+ "dim": 66,
+ "metrics_test": {
+  "accuracy": 0.6709018435475834,
+  "macro_f1": 0.6259388911691828
+ },
+ "onnx": "/Users/dominic/Documents/NUS/Physio/training/models/exercise_gru.onnx"
+}

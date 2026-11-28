@@ -1,0 +1,37 @@
+{
+ "task": "exercise",
+ "classes": [
+  "es1_center",
+  "es2_left",
+  "es2_right",
+  "es3_left",
+  "es3_right",
+  "es4_left",
+  "es4_right",
+  "es5_center"
+ ],
+ "weights": {
+  "svm": 0.32885371927742196,
+  "rf": 0.3314578840064854,
+  "xgb": 0.3396883967160927
+ },
+ "onnx": {
+  "svm": "/Users/dominic/Documents/NUS/Physio/training/models/exercise_svm.onnx",
+  "rf": "/Users/dominic/Documents/NUS/Physio/training/models/exercise_rf.onnx",
+  "xgb": "/Users/dominic/Documents/NUS/Physio/training/models/exercise_xgb.onnx"
+ },
+ "class_labels": [
+  "es1_center",
+  "es2_left",
+  "es2_right",
+  "es3_left",
+  "es3_right",
+  "es4_left",
+  "es4_right",
+  "es5_center"
+ ],
+ "metrics_test": {
+  "accuracy": 0.7897627188892343,
+  "macro_f1": 0.7888973306219625
+ }
+}

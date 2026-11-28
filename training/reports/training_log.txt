@@ -1,0 +1,390 @@
+
+======================================================================
+RUN started 2026-08-22T21:14:57.992374  (python 3.12.13)
+======================================================================
+
+>>> train GRU
+---
+windows: train=63701 val=2128 test=4014
+epoch 1: train_loss=0.7103 val_acc=0.6419
+epoch 2: train_loss=0.4806 val_acc=0.6828
+epoch 3: train_loss=0.4353 val_acc=0.6349
+epoch 4: train_loss=0.3899 val_acc=0.7171
+epoch 5: train_loss=0.3505 val_acc=0.6598
+epoch 6: train_loss=0.3038 val_acc=0.6743
+epoch 7: train_loss=0.2627 val_acc=0.6960
+epoch 8: train_loss=0.2314 val_acc=0.6476
+epoch 9: train_loss=0.2019 val_acc=0.6649
+epoch 10: train_loss=0.1848 val_acc=0.6527
+epoch 11: train_loss=0.1702 val_acc=0.6720
+epoch 12: train_loss=0.1570 val_acc=0.6776
+early stop
+GRU test: acc=0.671 macroF1=0.626
+[torch.onnx] Obtain model graph for `Wrapped([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `Wrapped([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+saved GRU model + metrics
+/Users/dominic/Documents/NUS/Physio/training/src/physio/train_gru.py:211: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W0822 21:16:56.706000 90131 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 15 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+W0822 21:16:56.982000 90131 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W0822 21:16:56.982000 90131 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W0822 21:16:56.982000 90131 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W0822 21:16:56.982000 90131 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/torch/_dynamo/utils.py:4231: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+<eval_with_key>.1:6: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+  _check_is_size = torch._check_is_size(item);  _check_is_size = None
+<eval_with_key>.1:7: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+  _check_is_size_1 = torch._check_is_size(item, max = 31);  _check_is_size_1 = None
+<eval_with_key>.7:10: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+  _check_is_size = torch._check_is_size(item);  _check_is_size = None
+<eval_with_key>.7:11: FutureWarning: _check_is_size will be removed in a future PyTorch release along with guard_size_oblivious.     Use _check(i >= 0) instead.
+  _check_is_size_1 = torch._check_is_size(item, max = 31);  _check_is_size_1 = None
+/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:144: UserWarning: The tensor attributes self.rnn._flat_weights[0], self.rnn._flat_weights[1], self.rnn._flat_weights[2], self.rnn._flat_weights[3], self.rnn._flat_weights[4], self.rnn._flat_weights[5], self.rnn._flat_weights[6], self.rnn._flat_weights[7] were assigned during export. Such attributes must be registered as buffers using the `register_buffer` API (https://pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module.register_buffer).
+  next(self.gen)
+/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 15).
+Failed to convert the model to the target version 15 using the ONNX C API. The model was not modified
+Traceback (most recent call last):
+  File "/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/onnxscript/version_converter/__init__.py", line 137, in call
+    converted_proto = _c_api_utils.call_onnx_api(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/onnxscript/version_converter/_c_api_utils.py", line 65, in call_onnx_api
+    result = func(proto)
+             ^^^^^^^^^^^
+  File "/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/onnxscript/version_converter/__init__.py", line 132, in _partial_convert_version
+    return onnx.version_converter.convert_version(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/onnx/version_converter.py", line 39, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: /Users/runner/work/onnx/onnx/onnx/version_converter/adapters/no_previous_version.h:24: adapt: Assertion `false` failed: No Previous Version of LayerNormalization exists
+
+RUN completed 2026-08-22T21:16:59.636781
+
+
+======================================================================
+RUN started 2026-08-22T21:16:59.665381  (python 3.12.13)
+======================================================================
+
+>>> train autoencoder
+---
+AE train (expert frames): 13926, val: 1316
+epoch 5: train=0.43249 val=0.37608
+epoch 10: train=0.21116 val=0.19790
+epoch 15: train=0.12852 val=0.13182
+epoch 20: train=0.10758 val=0.11831
+epoch 25: train=0.09659 val=0.10975
+epoch 30: train=0.08762 val=0.10055
+epoch 35: train=0.07823 val=0.09560
+epoch 40: train=0.07061 val=0.08876
+epoch 45: train=0.06528 val=0.08461
+epoch 50: train=0.06167 val=0.08030
+epoch 55: train=0.05906 val=0.07685
+epoch 60: train=0.05694 val=0.07535
+epoch 65: train=0.05508 val=0.07354
+epoch 70: train=0.05342 val=0.07144
+epoch 75: train=0.05191 val=0.06926
+epoch 80: train=0.05043 val=0.06843
+threshold(p99 healthy val)=0.32848
+frame AUC=0.788  sequence AUC=0.777
+[torch.onnx] Obtain model graph for `AE([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `AE([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+saved AE model + metrics
+/Users/dominic/Documents/NUS/Physio/training/src/physio/train_autoencoder.py:112: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:823.)
+  tot += float(loss) * len(idx)
+/Users/dominic/Documents/NUS/Physio/training/src/physio/train_autoencoder.py:191: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W0822 21:17:08.911000 90174 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 15 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+W0822 21:17:09.185000 90174 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W0822 21:17:09.186000 90174 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W0822 21:17:09.186000 90174 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W0822 21:17:09.186000 90174 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 15).
+
+RUN completed 2026-08-22T21:17:10.051007
+
+
+======================================================================
+RUN started 2026-08-22T21:17:18.643135  (python 3.12.13)
+======================================================================
+
+>>> train ensembles (SVM/RF/XGB)
+---
+subsampled frames: train=34122 val=15214 test=19302
+[exercise] training svm/rf ...
+[exercise] training xgb ...
+  svm: val acc=0.728 macroF1=0.720
+  rf: val acc=0.735 macroF1=0.725
+  xgb: val acc=0.756 macroF1=0.744
+  ensemble val: acc=0.756 macroF1=0.743
+  ensemble test: acc=0.790 macroF1=0.789
+[execution] training svm/rf ...
+[execution] training xgb ...
+  svm: val acc=0.712 macroF1=0.649 auc=0.784
+  rf: val acc=0.707 macroF1=0.595 auc=0.686
+  xgb: val acc=0.734 macroF1=0.650 auc=0.724
+  ensemble val: acc=0.769 macroF1=0.688
+  ensemble test: acc=0.797 macroF1=0.662
+saved metrics + model metadata
+/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/sklearn/svm/_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/sklearn/utils/deprecation.py:109: FutureWarning: Attribute `probA_` was deprecated in version 1.9 and will be removed in 1.11 as the `probability=True` option for SVC and NuSVC was deprecated and will be removed in 1.11.
+  warnings.warn(msg, category=FutureWarning)
+/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/sklearn/utils/deprecation.py:109: FutureWarning: Attribute `probB_` was deprecated in version 1.9 and will be removed in 1.11 as the `probability=True` option for SVC and NuSVC was deprecated and will be removed in 1.11.
+  warnings.warn(msg, category=FutureWarning)
+/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/sklearn/svm/_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/sklearn/utils/deprecation.py:109: FutureWarning: Attribute `probA_` was deprecated in version 1.9 and will be removed in 1.11 as the `probability=True` option for SVC and NuSVC was deprecated and will be removed in 1.11.
+  warnings.warn(msg, category=FutureWarning)
+/Users/dominic/Documents/NUS/Physio/.venv/lib/python3.12/site-packages/sklearn/utils/deprecation.py:109: FutureWarning: Attribute `probB_` was deprecated in version 1.9 and will be removed in 1.11 as the `probability=True` option for SVC and NuSVC was deprecated and will be removed in 1.11.
+  warnings.warn(msg, category=FutureWarning)
+
+RUN completed 2026-08-22T21:23:29.413119
+
+
+======================================================================
+RUN started 2026-08-22T22:16:53.946408  (python 3.12.13)
+======================================================================
+
+>>> train autoencoder
+---
+AE train (expert frames): 13926, val: 1316
+epoch 1: train=0.77629 val=0.81289
+epoch 2: train=0.74670 val=0.74881
+epoch 3: train=0.66617 val=0.58581
+epoch 4: train=0.53840 val=0.46711
+epoch 5: train=0.43477 val=0.38566
+epoch 6: train=0.36833 val=0.32986
+epoch 7: train=0.32029 val=0.28573
+epoch 8: train=0.27936 val=0.25556
+epoch 9: train=0.24027 val=0.22509
+epoch 10: train=0.20564 val=0.19867
+epoch 11: train=0.17922 val=0.17949
+epoch 12: train=0.15799 val=0.15863
+epoch 13: train=0.14102 val=0.14365
+epoch 14: train=0.12953 val=0.13280
+epoch 15: train=0.12221 val=0.12875
+epoch 16: train=0.11759 val=0.12646
+epoch 17: train=0.11409 val=0.12341
+epoch 18: train=0.11130 val=0.12010
+epoch 19: train=0.10875 val=0.11994
+epoch 20: train=0.10641 val=0.11683
+epoch 21: train=0.10421 val=0.11635
+epoch 22: train=0.10217 val=0.11444
+epoch 23: train=0.10023 val=0.11155
+epoch 24: train=0.09838 val=0.10778
+epoch 25: train=0.09666 val=0.10933
+epoch 26: train=0.09479 val=0.10541
+epoch 27: train=0.09265 val=0.10319
+epoch 28: train=0.09046 val=0.10151
+epoch 29: train=0.08845 val=0.09795
+epoch 30: train=0.08659 val=0.09614
+epoch 31: train=0.08497 val=0.09616
+epoch 32: train=0.08348 val=0.09309
+epoch 33: train=0.08198 val=0.09299
+epoch 34: train=0.08064 val=0.08968
+epoch 35: train=0.07937 val=0.08998
+epoch 36: train=0.07808 val=0.08961
+epoch 37: train=0.07695 val=0.08911
+epoch 38: train=0.07587 val=0.08739
+epoch 39: train=0.07473 val=0.08590
+epoch 40: train=0.07360 val=0.08611
+epoch 41: train=0.07271 val=0.08430
+epoch 42: train=0.07166 val=0.08555
+epoch 43: train=0.07072 val=0.08293
+epoch 44: train=0.06977 val=0.08328
+epoch 45: train=0.06871 val=0.08089
+epoch 46: train=0.06775 val=0.08225
+epoch 47: train=0.06680 val=0.07920
+epoch 48: train=0.06594 val=0.08046
+epoch 49: train=0.06498 val=0.07960
+epoch 50: train=0.06404 val=0.07815
+epoch 51: train=0.06319 val=0.07617
+epoch 52: train=0.06237 val=0.07516
+epoch 53: train=0.06158 val=0.07560
+epoch 54: train=0.06075 val=0.07374
+epoch 55: train=0.06006 val=0.07546
+epoch 56: train=0.05941 val=0.07205
+epoch 57: train=0.05872 val=0.07274
+epoch 58: train=0.05806 val=0.07187
+epoch 59: train=0.05739 val=0.07040
+epoch 60: train=0.05680 val=0.06953
+epoch 61: train=0.05621 val=0.07051
+epoch 62: train=0.05566 val=0.06941
+epoch 63: train=0.05525 val=0.06984
+epoch 64: train=0.05470 val=0.06875
+epoch 65: train=0.05419 val=0.06920
+epoch 66: train=0.05371 val=0.06772
+epoch 67: train=0.05332 val=0.06807
+epoch 68: train=0.05295 val=0.06762
+epoch 69: train=0.05259 val=0.06669
+epoch 70: train=0.05223 val=0.06534
+epoch 71: train=0.05175 val=0.06610
+epoch 72: train=0.05136 val=0.06605
+epoch 73: train=0.05102 val=0.06396
+epoch 74: train=0.05069 val=0.06431
+epoch 75: train=0.05035 val=0.06585
+epoch 76: train=0.05004 val=0.06435
+epoch 77: train=0.04968 val=0.06354
+epoch 78: train=0.04933 val=0.06390
+epoch 79: train=0.04909 val=0.06302
+epoch 80: train=0.04875 val=0.06308
+threshold(p99 healthy val)=0.30574
+frame AUC=0.794  sequence AUC=0.799
+[torch.onnx] Obtain model graph for `AE([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `AE([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+saved AE model + metrics
+/Users/dominic/Documents/NUS/Physio/training/src/physio/train_autoencoder.py:112: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:823.)
+  tot += float(loss) * len(idx)
+/Users/dominic/Documents/NUS/Physio/training/src/physio/train_autoencoder.py:190: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W0822 22:17:05.502000 92930 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 15 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+W0822 22:17:05.780000 92930 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W0822 22:17:05.780000 92930 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W0822 22:17:05.780000 92930 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W0822 22:17:05.780000 92930 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 15).
+
+RUN completed 2026-08-22T22:17:06.793336
+
+
+======================================================================
+RUN started 2026-08-22T22:22:52.494124  (python 3.12.13)
+======================================================================
+
+>>> train autoencoder
+---
+AE train (expert frames): 13926, val: 1316
+epoch 1: train=0.77642 val=0.81272
+epoch 2: train=0.74656 val=0.75064
+epoch 3: train=0.66536 val=0.58701
+epoch 4: train=0.53820 val=0.46217
+epoch 5: train=0.43392 val=0.37702
+epoch 6: train=0.36443 val=0.31939
+epoch 7: train=0.31662 val=0.28032
+epoch 8: train=0.27909 val=0.25629
+epoch 9: train=0.24362 val=0.22700
+epoch 10: train=0.20838 val=0.19385
+epoch 11: train=0.17937 val=0.16938
+epoch 12: train=0.15889 val=0.15154
+epoch 13: train=0.14396 val=0.14052
+epoch 14: train=0.13370 val=0.13286
+epoch 15: train=0.12660 val=0.12899
+epoch 16: train=0.12161 val=0.12761
+epoch 17: train=0.11745 val=0.12412
+epoch 18: train=0.11387 val=0.12312
+epoch 19: train=0.11078 val=0.11853
+epoch 20: train=0.10804 val=0.11656
+epoch 21: train=0.10573 val=0.11467
+epoch 22: train=0.10362 val=0.11327
+epoch 23: train=0.10171 val=0.11087
+epoch 24: train=0.09991 val=0.11186
+epoch 25: train=0.09833 val=0.11084
+epoch 26: train=0.09664 val=0.11058
+epoch 27: train=0.09497 val=0.10683
+epoch 28: train=0.09323 val=0.10664
+epoch 29: train=0.09134 val=0.10558
+epoch 30: train=0.08961 val=0.10470
+epoch 31: train=0.08799 val=0.10253
+epoch 32: train=0.08623 val=0.09967
+epoch 33: train=0.08460 val=0.09996
+epoch 34: train=0.08287 val=0.09954
+epoch 35: train=0.08124 val=0.09594
+epoch 36: train=0.07962 val=0.09825
+epoch 37: train=0.07808 val=0.09469
+epoch 38: train=0.07680 val=0.09583
+epoch 39: train=0.07533 val=0.09470
+epoch 40: train=0.07399 val=0.09343
+epoch 41: train=0.07280 val=0.09027
+epoch 42: train=0.07170 val=0.09256
+epoch 43: train=0.07069 val=0.09030
+epoch 44: train=0.06982 val=0.09189
+epoch 45: train=0.06894 val=0.08992
+epoch 46: train=0.06812 val=0.08834
+epoch 47: train=0.06737 val=0.08773
+epoch 48: train=0.06666 val=0.08703
+epoch 49: train=0.06608 val=0.08598
+epoch 50: train=0.06546 val=0.08397
+epoch 51: train=0.06475 val=0.08438
+epoch 52: train=0.06405 val=0.08473
+epoch 53: train=0.06354 val=0.08399
+epoch 54: train=0.06294 val=0.08342
+epoch 55: train=0.06229 val=0.08186
+epoch 56: train=0.06174 val=0.08083
+epoch 57: train=0.06128 val=0.08124
+epoch 58: train=0.06084 val=0.08025
+epoch 59: train=0.06026 val=0.08027
+epoch 60: train=0.05979 val=0.07994
+epoch 61: train=0.05938 val=0.07865
+epoch 62: train=0.05888 val=0.07737
+epoch 63: train=0.05850 val=0.07556
+epoch 64: train=0.05811 val=0.07619
+epoch 65: train=0.05764 val=0.07733
+epoch 66: train=0.05744 val=0.07539
+epoch 67: train=0.05712 val=0.07582
+epoch 68: train=0.05659 val=0.07394
+epoch 69: train=0.05626 val=0.07546
+epoch 70: train=0.05592 val=0.07472
+epoch 71: train=0.05555 val=0.07406
+epoch 72: train=0.05522 val=0.07447
+epoch 73: train=0.05502 val=0.07422
+epoch 74: train=0.05464 val=0.07321
+epoch 75: train=0.05436 val=0.07261
+epoch 76: train=0.05409 val=0.07198
+epoch 77: train=0.05384 val=0.07246
+epoch 78: train=0.05354 val=0.07134
+epoch 79: train=0.05329 val=0.07139
+epoch 80: train=0.05306 val=0.07136
+threshold(p99 healthy val)=0.31640
+frame AUC=0.801  sequence AUC=0.796
+[torch.onnx] Obtain model graph for `AE([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `AE([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+saved AE model + metrics
+/Users/dominic/Documents/NUS/Physio/training/src/physio/train_autoencoder.py:112: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:823.)
+  tot += float(loss) * len(idx)
+/Users/dominic/Documents/NUS/Physio/training/src/physio/train_autoencoder.py:190: UserWarning: # 'dynamic_axes' is not recommended when dynamo=True, and may lead to 'torch._dynamo.exc.UserError: Constraints violated.' Supply the 'dynamic_shapes' argument instead if export is unsuccessful.
+  torch.onnx.export(
+W0822 22:23:01.106000 93209 torch/onnx/_internal/exporter/_compat.py:133] Setting ONNX exporter to use operator set version 18 because the requested opset_version 15 is a lower version than we have implementations for. Automatic version conversion will be performed, which may not be successful at converting to the requested version. If version conversion is unsuccessful, the opset version of the exported model will be kept at 18. Please consider setting opset_version >=18 to leverage latest ONNX features
+W0822 22:23:01.378000 93209 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W0822 22:23:01.379000 93209 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W0822 22:23:01.379000 93209 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W0822 22:23:01.379000 93209 torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 15).
+
+RUN completed 2026-08-22T22:23:02.353460
+

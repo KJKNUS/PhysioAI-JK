@@ -1,0 +1,32 @@
+# eeenvironments / build output
+.venv/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# datasets (490MB raw + 93MB processed) - download via README quickstart
+training/data/raw/
+training/data/processed/
+training/data/collected/
+
+# regenerable web assets (copied from training/models and node_modules by sync script during build)
+web/public/models/*.onnx
+web/public/ort/
+web/public/mediapipe/
+
+# caches / os
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+
+# scratch
+tmp/
+/tmp/
+~$*
+
+# stray root npm artifacts
+/package-lock.json
+/node_modules/

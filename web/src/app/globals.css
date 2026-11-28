@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+ * Novio-style light theme (adapted from jd_3wm): cool lilac workspace,
+ * white cards, indigo-violet primary, zinc text, semantic status colors.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-status-matched: var(--status-matched);
+  --color-status-partial: var(--status-partial);
+  --color-status-error: var(--status-discrepancy);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.976 0.012 286);
+  --foreground: oklch(0.205 0.045 273);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.205 0.045 273);
+
+  --primary: oklch(0.511 0.262 276.966);        /* indigo-600 */
+  --primary-foreground: oklch(0.99 0 0);
+
+  --muted: oklch(0.967 0.001 286.375);          /* zinc-100 */
+  --muted-foreground: oklch(0.552 0.016 285.938); /* zinc-500 */
+
+  --accent: oklch(0.511 0.262 276.966 / 8%);
+  --accent-foreground: oklch(0.457 0.24 277.023); /* indigo-700 */
+
+  --border: oklch(0.91 0.018 286);
+  --ring: oklch(0.511 0.262 276.966 / 40%);
+
+  --status-matched: oklch(0.596 0.145 163.225);   /* emerald-600 */
+  --status-partial: oklch(0.666 0.179 58.318);    /* amber-600 */
+  --status-discrepancy: oklch(0.577 0.245 27.325);/* red-600 */
+}
+
+body {
+  background:
+    radial-gradient(1100px 520px at 85% -12%, oklch(0.62 0.19 285 / 9%), transparent 60%),
+    radial-gradient(900px 480px at 5% -5%, oklch(0.65 0.16 300 / 7%), transparent 55%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Cards: white on the lilac canvas, soft border, generous radius */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+}
+.card-strong {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px oklch(0.205 0.045 273 / 5%), 0 8px 24px oklch(0.205 0.045 273 / 6%);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, oklch(0.511 0.262 276.966), oklch(0.606 0.25 292.717));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: oklch(0 0 0 / 12%); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(0 0 0 / 22%); }
